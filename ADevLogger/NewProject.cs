@@ -1,8 +1,10 @@
-﻿namespace ADevLogger
+﻿using System.Diagnostics;
+
+namespace ADevLogger
 {
     public partial class NewProject : Form
     {
-        private string? DirectoryPath, MarkdownPath;
+        private string? DirectoryPath, MarkdownPath, MarkdownFormat;
         public NewProject()
         {
             InitializeComponent();
@@ -52,11 +54,27 @@
             // Project loader's path
             string ProjectLoaderFile = @$"{DirectoryPath}\{BoxProjectName.Text}.dlog";
 
+            // Check if format is empty(will be set to default)
+            if (!string.IsNullOrEmpty(BoxFormat.Text))
+                MarkdownFormat = BoxFormat.Text;
+            else
+                MarkdownFormat = "Log {log_count} - [ @{HR}:{MN}:{SC} {MM}/{DD}/{YYYY} ]\nTopic: {topic_name}\n\n{content}";
+
             // Create project loader
             StreamWriter ProjectLoader = new(ProjectLoaderFile);
-            ProjectLoader.Write($"log:0\nmarkdown:{MarkdownPath}"); // Write log count and markdown path
+            ProjectLoader.Write($"log:0\nmarkdown:{MarkdownPath}\nformat:\n{MarkdownFormat}"); // Write log count, markdown path, and format
             ProjectLoader.Close();
             MessageBox.Show("Project created!\nYou can now open the project in the editor.", "ADevLogger");
+        }
+
+        // Open GitHub repo for help
+        private void ButtonGithub_Click(object sender, EventArgs e)
+        {
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = "https://github.com/sud0a1ex/ADevLogger#story-of-adevlogger",
+                UseShellExecute = true
+            });
         }
     }
 }

@@ -3,7 +3,7 @@ namespace ADevLogger
     public partial class MainForm : Form
     {
         private int LogCount;
-        private string? MarkdownPath, ProjectPath;
+        private string? MarkdownPath, ProjectPath, MarkdownFormat;
         public MainForm()
         {
             InitializeComponent();
@@ -39,13 +39,13 @@ namespace ADevLogger
             ReadProject.Close();
 
             // Check project loader format
-            if (!ProjectLoader[0].StartsWith("log:") || !ProjectLoader[1].StartsWith("markdown:") || !char.IsDigit(ProjectLoader[0].Remove(0, 4)[0]))
+            if (!ProjectLoader[0].StartsWith("log:") || !ProjectLoader[1].StartsWith("markdown:") || !ProjectLoader[2].StartsWith("format:") || !char.IsDigit(ProjectLoader[0].Remove(0, 4)[0]))
                 MessageBox.Show("Invalid project loader.", "ADevLogger", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
             // If format is correct, continue
             // Parse info from project loader
             LogCount = int.Parse(ProjectLoader[0].Remove(0, 4)); // Get latest log count
             MarkdownPath = ProjectLoader[1].Remove(0, 9); // Get markdown path
+            MarkdownFormat = string.Join('\n', ProjectLoader[3..]); // Get markdown format
             UpdateInfoLabels(); // Update to labels
             splitContainer1.Enabled = true; // Enable editor
 
@@ -80,7 +80,7 @@ namespace ADevLogger
         {
             UpdateLogCount();
             DateTime CurrentTime = DateTime.UtcNow;
-            BoxCurrentLog.Text += $"Log {LogCount} - [ @{CurrentTime.Hour}:{CurrentTime.Minute}:{CurrentTime.Second} {CurrentTime.Month}/{CurrentTime.Day}/{CurrentTime.Year}]\r\nTopic: {BoxTopic.Text}\r\n\r\n{BoxContent.Text}\r\n\r\n";
+            BoxCurrentLog.Text += MarkdownFormat?.Replace("{log_count}", LogCount.ToString()).Replace("{HR}", CurrentTime.Hour.ToString()).Replace("{MN}", CurrentTime.Minute.ToString()).Replace("{SC}", CurrentTime.Second.ToString()).Replace("{MM}", CurrentTime.Month.ToString()).Replace("{DD}", CurrentTime.Day.ToString()).Replace("{YYYY}", CurrentTime.Year.ToString()).Replace("{topic_name}", BoxTopic.Text).Replace("{content}", BoxContent.Text);
             BoxTopic.Text = BoxContent.Text = "";
         }
 
@@ -92,7 +92,7 @@ namespace ADevLogger
             {
                 // Rewrite project loader with new log count
                 StreamWriter RewriteLoader = new(ProjectPath);
-                RewriteLoader.Write($"log:{LogCount}\nmarkdown:{MarkdownPath}");
+                RewriteLoader.Write($"log:{LogCount}\nmarkdown:{MarkdownPath}\nformat:{MarkdownFormat}");
                 RewriteLoader.Close();
 
                 // Rewrite markdown with new log

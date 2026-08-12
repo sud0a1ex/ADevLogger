@@ -34,6 +34,8 @@
             ButtonMarkdown = new Button();
             ButtonCreate = new Button();
             LabelInfo = new Label();
+            BoxFormat = new TextBox();
+            ButtonGithub = new Button();
             SuspendLayout();
             // 
             // LabelProjectName
@@ -101,16 +103,43 @@
             // 
             LabelInfo.AutoSize = true;
             LabelInfo.BackColor = Color.Transparent;
-            LabelInfo.Location = new Point(15, 115);
+            LabelInfo.Location = new Point(15, 275);
             LabelInfo.Name = "LabelInfo";
             LabelInfo.Size = new Size(0, 20);
             LabelInfo.TabIndex = 5;
+            // 
+            // BoxFormat
+            // 
+            BoxFormat.BackColor = Color.FromArgb(40, 40, 40);
+            BoxFormat.BorderStyle = BorderStyle.FixedSingle;
+            BoxFormat.ForeColor = Color.WhiteSmoke;
+            BoxFormat.Location = new Point(15, 108);
+            BoxFormat.Multiline = true;
+            BoxFormat.Name = "BoxFormat";
+            BoxFormat.PlaceholderText = "Devlog Format (Leave empty for default)";
+            BoxFormat.Size = new Size(385, 101);
+            BoxFormat.TabIndex = 6;
+            // 
+            // ButtonGithub
+            // 
+            ButtonGithub.BackColor = Color.Transparent;
+            ButtonGithub.FlatAppearance.BorderColor = Color.FromArgb(64, 64, 64);
+            ButtonGithub.FlatStyle = FlatStyle.Flat;
+            ButtonGithub.Location = new Point(239, 215);
+            ButtonGithub.Name = "ButtonGithub";
+            ButtonGithub.Size = new Size(161, 37);
+            ButtonGithub.TabIndex = 7;
+            ButtonGithub.Text = "How To Edit Format?";
+            ButtonGithub.UseVisualStyleBackColor = false;
+            ButtonGithub.Click += ButtonGithub_Click;
             // 
             // NewProject
             // 
             AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.FromArgb(32, 32, 32);
             ClientSize = new Size(482, 453);
+            Controls.Add(ButtonGithub);
+            Controls.Add(BoxFormat);
             Controls.Add(LabelInfo);
             Controls.Add(ButtonCreate);
             Controls.Add(ButtonMarkdown);
@@ -135,5 +164,7 @@
         private Button ButtonMarkdown;
         private Button ButtonCreate;
         private Label LabelInfo;
+        private TextBox BoxFormat;
+        private Button ButtonGithub;
     }
 }
