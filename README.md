@@ -13,8 +13,26 @@ That's when I decided to spend my free time and created ADevLogger. A desktop ap
 </p><hr>
 <h2>Quick Guides</h2>
 <h3>Default Format</h3>
-<pre>Log {log_count} - [ @HH:MM:SS MM/DD/YYYY]<br>Topic: {topic_name}<br><br>{content}</pre>
-<p>Format can be changed in the source code :)</p>
+<pre>Log {log_count} - [ @HR:MN:SC MM/DD/YYYY]<br>Topic: {topic_name}<br><br>{content}</pre>
+<p>Format can now be customized directly :)</p>
+<h3>Customizable Format</h3>
+<p>Tags you need to know.</p>
+<ul>
+  <li>{topic_name} - Topic Name</li>
+  <li>{log_count} - Number of current log</li>
+  <li>{content} - The content of the log</li>
+  <li>{DD} - Day</li>
+  <li>{MM} - Month</li>
+  <li>{YYYY} - Year</li>
+  <li>{HR} - Hour (UTC)</li>
+  <li>{MN} - Minute (UTC)</li>
+  <li>{SC} - Second (UTC)</li>
+</ul><br>
+<p>Here's an example:</p>
+<pre><code>This is log number {log_count} and this one is about {topic_name}.
+This was logged on {MM}-{DD}-{YYYY} at {HR}:{MN}:{SC}.
+Content: {content}
+</code></pre>
 <h3>New Project</h3>
 <ol>
   <li>Click "New Project" button.</li>
@@ -48,10 +66,10 @@ That's when I decided to spend my free time and created ADevLogger. A desktop ap
   <li>"Save" button: Saves the changes you made.<br><b>Don't forget to press save! I actually forgot to press save during testing and I had to rewrite my logs again.</b></li>
 </ol>
 <h3>Cloning Repository(git)</h3>
-<p>.NET 10 will be required for this project.</p>
+<p>.NET 10 is required for this project.</p>
 <pre><code>git clone https://github.com/sud0a1ex/ADevLogger.git</code></pre>
 <hr>
 <h2>Future Plans</h2>
 <ul>
-  <li>Customizable format in app</li>
+  <li>Customizable format in app (Completed)</li>
 </ul>
