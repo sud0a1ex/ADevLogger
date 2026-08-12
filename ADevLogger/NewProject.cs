@@ -72,7 +72,7 @@ namespace ADevLogger
         {
             Process.Start(new ProcessStartInfo
             {
-                FileName = "https://github.com/sud0a1ex/ADevLogger#story-of-adevlogger",
+                FileName = "https://github.com/sud0a1ex/ADevLogger#customizable-format",
                 UseShellExecute = true
             });
         }
