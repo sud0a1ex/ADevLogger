@@ -28,249 +28,164 @@
         /// </summary>
         private void InitializeComponent()
         {
-            ButtonNew = new Button();
-            ButtonOpen = new Button();
-            splitContainer1 = new SplitContainer();
-            ButtonSave = new Button();
-            ButtonAdd = new Button();
-            BoxContent = new TextBox();
-            LabelContent = new Label();
-            BoxTopic = new TextBox();
-            LabelTopic = new Label();
-            LabelLogCount = new Label();
-            BoxCurrentLog = new TextBox();
-            LabelCurrentLog = new Label();
-            LabelPathLog = new Label();
-            LabelPathMarkdown = new Label();
-            ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
-            splitContainer1.Panel1.SuspendLayout();
-            splitContainer1.Panel2.SuspendLayout();
-            splitContainer1.SuspendLayout();
+            PanelMenu = new TableLayoutPanel();
+            LabelSlogan = new Label();
+            PanelMenuButtons = new TableLayoutPanel();
+            button3 = new Button();
+            button2 = new Button();
+            button1 = new Button();
+            listBox1 = new ListBox();
+            LabelApp = new Label();
+            PanelMenu.SuspendLayout();
+            PanelMenuButtons.SuspendLayout();
             SuspendLayout();
             // 
-            // ButtonNew
+            // PanelMenu
             // 
-            ButtonNew.BackColor = Color.Transparent;
-            ButtonNew.FlatAppearance.BorderColor = Color.FromArgb(64, 64, 64);
-            ButtonNew.FlatStyle = FlatStyle.Flat;
-            ButtonNew.Location = new Point(12, 12);
-            ButtonNew.Name = "ButtonNew";
-            ButtonNew.Size = new Size(113, 34);
-            ButtonNew.TabIndex = 0;
-            ButtonNew.Text = "New Project";
-            ButtonNew.UseVisualStyleBackColor = false;
-            ButtonNew.Click += ButtonNew_Click;
+            PanelMenu.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            PanelMenu.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            PanelMenu.ColumnCount = 1;
+            PanelMenu.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            PanelMenu.Controls.Add(LabelSlogan, 0, 1);
+            PanelMenu.Controls.Add(PanelMenuButtons, 0, 2);
+            PanelMenu.Controls.Add(listBox1, 0, 3);
+            PanelMenu.Controls.Add(LabelApp, 0, 0);
+            PanelMenu.Location = new Point(221, 41);
+            PanelMenu.Name = "PanelMenu";
+            PanelMenu.RowCount = 4;
+            PanelMenu.RowStyles.Add(new RowStyle());
+            PanelMenu.RowStyles.Add(new RowStyle());
+            PanelMenu.RowStyles.Add(new RowStyle());
+            PanelMenu.RowStyles.Add(new RowStyle());
+            PanelMenu.Size = new Size(341, 331);
+            PanelMenu.TabIndex = 0;
             // 
-            // ButtonOpen
+            // LabelSlogan
             // 
-            ButtonOpen.BackColor = Color.Transparent;
-            ButtonOpen.FlatAppearance.BorderColor = Color.FromArgb(64, 64, 64);
-            ButtonOpen.FlatStyle = FlatStyle.Flat;
-            ButtonOpen.Location = new Point(12, 52);
-            ButtonOpen.Name = "ButtonOpen";
-            ButtonOpen.Size = new Size(113, 34);
-            ButtonOpen.TabIndex = 1;
-            ButtonOpen.Text = "Open Project";
-            ButtonOpen.UseVisualStyleBackColor = false;
-            ButtonOpen.Click += ButtonOpen_Click;
+            LabelSlogan.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            LabelSlogan.AutoSize = true;
+            LabelSlogan.BackColor = Color.Transparent;
+            LabelSlogan.Font = new Font("Book Antiqua", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            LabelSlogan.ForeColor = Color.WhiteSmoke;
+            LabelSlogan.Location = new Point(3, 54);
+            LabelSlogan.Name = "LabelSlogan";
+            LabelSlogan.Size = new Size(335, 22);
+            LabelSlogan.TabIndex = 1;
+            LabelSlogan.Text = "\"Just a simple devlog writer.\"";
+            LabelSlogan.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // splitContainer1
+            // PanelMenuButtons
             // 
-            splitContainer1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            splitContainer1.BackColor = Color.Transparent;
-            splitContainer1.Enabled = false;
-            splitContainer1.Location = new Point(131, 12);
-            splitContainer1.Name = "splitContainer1";
+            PanelMenuButtons.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            PanelMenuButtons.AutoSize = true;
+            PanelMenuButtons.ColumnCount = 3;
+            PanelMenuButtons.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
+            PanelMenuButtons.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
+            PanelMenuButtons.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
+            PanelMenuButtons.Controls.Add(button3, 2, 0);
+            PanelMenuButtons.Controls.Add(button2, 1, 0);
+            PanelMenuButtons.Controls.Add(button1, 0, 0);
+            PanelMenuButtons.Location = new Point(3, 82);
+            PanelMenuButtons.Margin = new Padding(3, 6, 3, 6);
+            PanelMenuButtons.Name = "PanelMenuButtons";
+            PanelMenuButtons.RowCount = 1;
+            PanelMenuButtons.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            PanelMenuButtons.Size = new Size(335, 35);
+            PanelMenuButtons.TabIndex = 2;
             // 
-            // splitContainer1.Panel1
+            // button3
             // 
-            splitContainer1.Panel1.Controls.Add(ButtonSave);
-            splitContainer1.Panel1.Controls.Add(ButtonAdd);
-            splitContainer1.Panel1.Controls.Add(BoxContent);
-            splitContainer1.Panel1.Controls.Add(LabelContent);
-            splitContainer1.Panel1.Controls.Add(BoxTopic);
-            splitContainer1.Panel1.Controls.Add(LabelTopic);
-            splitContainer1.Panel1.Controls.Add(LabelLogCount);
+            button3.BackColor = Color.FromArgb(22, 22, 22);
+            button3.Dock = DockStyle.Top;
+            button3.FlatStyle = FlatStyle.Popup;
+            button3.Location = new Point(225, 3);
+            button3.Name = "button3";
+            button3.Size = new Size(107, 29);
+            button3.TabIndex = 2;
+            button3.Text = "GitHub";
+            button3.UseVisualStyleBackColor = false;
             // 
-            // splitContainer1.Panel2
+            // button2
             // 
-            splitContainer1.Panel2.Controls.Add(BoxCurrentLog);
-            splitContainer1.Panel2.Controls.Add(LabelCurrentLog);
-            splitContainer1.Size = new Size(639, 389);
-            splitContainer1.SplitterDistance = 318;
-            splitContainer1.TabIndex = 2;
+            button2.BackColor = Color.FromArgb(22, 22, 22);
+            button2.Dock = DockStyle.Top;
+            button2.FlatStyle = FlatStyle.Popup;
+            button2.Location = new Point(114, 3);
+            button2.Name = "button2";
+            button2.Size = new Size(105, 29);
+            button2.TabIndex = 1;
+            button2.Text = "Open";
+            button2.UseVisualStyleBackColor = false;
             // 
-            // ButtonSave
+            // button1
             // 
-            ButtonSave.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            ButtonSave.BackColor = Color.Transparent;
-            ButtonSave.FlatAppearance.BorderColor = Color.FromArgb(64, 64, 64);
-            ButtonSave.FlatStyle = FlatStyle.Flat;
-            ButtonSave.Location = new Point(128, 352);
-            ButtonSave.Name = "ButtonSave";
-            ButtonSave.Size = new Size(113, 34);
-            ButtonSave.TabIndex = 5;
-            ButtonSave.Text = "Save";
-            ButtonSave.UseVisualStyleBackColor = false;
-            ButtonSave.Click += ButtonSave_Click;
+            button1.BackColor = Color.FromArgb(22, 22, 22);
+            button1.Dock = DockStyle.Top;
+            button1.FlatStyle = FlatStyle.Popup;
+            button1.Location = new Point(3, 3);
+            button1.Name = "button1";
+            button1.Size = new Size(105, 29);
+            button1.TabIndex = 0;
+            button1.Text = "Create";
+            button1.UseVisualStyleBackColor = false;
             // 
-            // ButtonAdd
+            // listBox1
             // 
-            ButtonAdd.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            ButtonAdd.BackColor = Color.Transparent;
-            ButtonAdd.FlatAppearance.BorderColor = Color.FromArgb(64, 64, 64);
-            ButtonAdd.FlatStyle = FlatStyle.Flat;
-            ButtonAdd.Location = new Point(9, 352);
-            ButtonAdd.Name = "ButtonAdd";
-            ButtonAdd.Size = new Size(113, 34);
-            ButtonAdd.TabIndex = 5;
-            ButtonAdd.Text = "Add Log";
-            ButtonAdd.UseVisualStyleBackColor = false;
-            ButtonAdd.Click += ButtonAdd_Click;
+            listBox1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            listBox1.BackColor = Color.FromArgb(20, 20, 20);
+            listBox1.BorderStyle = BorderStyle.FixedSingle;
+            listBox1.ForeColor = Color.DarkGray;
+            listBox1.FormattingEnabled = true;
+            listBox1.Location = new Point(3, 126);
+            listBox1.Name = "listBox1";
+            listBox1.Size = new Size(335, 202);
+            listBox1.TabIndex = 3;
             // 
-            // BoxContent
+            // LabelApp
             // 
-            BoxContent.AcceptsReturn = true;
-            BoxContent.AcceptsTab = true;
-            BoxContent.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            BoxContent.BackColor = Color.FromArgb(40, 40, 40);
-            BoxContent.BorderStyle = BorderStyle.FixedSingle;
-            BoxContent.ForeColor = Color.WhiteSmoke;
-            BoxContent.Location = new Point(9, 122);
-            BoxContent.MaxLength = 0;
-            BoxContent.Multiline = true;
-            BoxContent.Name = "BoxContent";
-            BoxContent.ScrollBars = ScrollBars.Vertical;
-            BoxContent.Size = new Size(290, 224);
-            BoxContent.TabIndex = 4;
-            // 
-            // LabelContent
-            // 
-            LabelContent.AutoSize = true;
-            LabelContent.Location = new Point(5, 99);
-            LabelContent.Name = "LabelContent";
-            LabelContent.Size = new Size(64, 20);
-            LabelContent.TabIndex = 3;
-            LabelContent.Text = "Content:";
-            // 
-            // BoxTopic
-            // 
-            BoxTopic.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            BoxTopic.BackColor = Color.FromArgb(40, 40, 40);
-            BoxTopic.BorderStyle = BorderStyle.FixedSingle;
-            BoxTopic.ForeColor = Color.WhiteSmoke;
-            BoxTopic.Location = new Point(9, 69);
-            BoxTopic.MaxLength = 128;
-            BoxTopic.Name = "BoxTopic";
-            BoxTopic.PlaceholderText = "Max 128 characters";
-            BoxTopic.Size = new Size(290, 27);
-            BoxTopic.TabIndex = 2;
-            // 
-            // LabelTopic
-            // 
-            LabelTopic.AutoSize = true;
-            LabelTopic.Location = new Point(5, 46);
-            LabelTopic.Name = "LabelTopic";
-            LabelTopic.Size = new Size(48, 20);
-            LabelTopic.TabIndex = 1;
-            LabelTopic.Text = "Topic:";
-            // 
-            // LabelLogCount
-            // 
-            LabelLogCount.AutoSize = true;
-            LabelLogCount.Location = new Point(5, 5);
-            LabelLogCount.Name = "LabelLogCount";
-            LabelLogCount.Size = new Size(80, 20);
-            LabelLogCount.TabIndex = 0;
-            LabelLogCount.Text = "Log Count:";
-            // 
-            // BoxCurrentLog
-            // 
-            BoxCurrentLog.AcceptsReturn = true;
-            BoxCurrentLog.AcceptsTab = true;
-            BoxCurrentLog.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            BoxCurrentLog.BackColor = Color.FromArgb(40, 40, 40);
-            BoxCurrentLog.BorderStyle = BorderStyle.FixedSingle;
-            BoxCurrentLog.ForeColor = Color.LightGray;
-            BoxCurrentLog.Location = new Point(7, 28);
-            BoxCurrentLog.MaxLength = 0;
-            BoxCurrentLog.Multiline = true;
-            BoxCurrentLog.Name = "BoxCurrentLog";
-            BoxCurrentLog.ReadOnly = true;
-            BoxCurrentLog.ScrollBars = ScrollBars.Vertical;
-            BoxCurrentLog.Size = new Size(307, 318);
-            BoxCurrentLog.TabIndex = 6;
-            // 
-            // LabelCurrentLog
-            // 
-            LabelCurrentLog.AutoSize = true;
-            LabelCurrentLog.Location = new Point(3, 5);
-            LabelCurrentLog.Name = "LabelCurrentLog";
-            LabelCurrentLog.Size = new Size(89, 20);
-            LabelCurrentLog.TabIndex = 5;
-            LabelCurrentLog.Text = "Current Log:";
-            // 
-            // LabelPathLog
-            // 
-            LabelPathLog.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            LabelPathLog.AutoSize = true;
-            LabelPathLog.BackColor = Color.Transparent;
-            LabelPathLog.Location = new Point(137, 404);
-            LabelPathLog.Name = "LabelPathLog";
-            LabelPathLog.Size = new Size(111, 20);
-            LabelPathLog.TabIndex = 3;
-            LabelPathLog.Text = "File Path(.dlog):";
-            // 
-            // LabelPathMarkdown
-            // 
-            LabelPathMarkdown.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            LabelPathMarkdown.AutoSize = true;
-            LabelPathMarkdown.BackColor = Color.Transparent;
-            LabelPathMarkdown.Location = new Point(137, 426);
-            LabelPathMarkdown.Name = "LabelPathMarkdown";
-            LabelPathMarkdown.Size = new Size(102, 20);
-            LabelPathMarkdown.TabIndex = 4;
-            LabelPathMarkdown.Text = "File Path(.md):";
+            LabelApp.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            LabelApp.AutoSize = true;
+            LabelApp.BackColor = Color.Transparent;
+            LabelApp.Font = new Font("Book Antiqua", 25.8000011F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            LabelApp.ForeColor = Color.WhiteSmoke;
+            LabelApp.ImageAlign = ContentAlignment.MiddleRight;
+            LabelApp.Location = new Point(3, 0);
+            LabelApp.Name = "LabelApp";
+            LabelApp.Size = new Size(335, 54);
+            LabelApp.TabIndex = 0;
+            LabelApp.Text = "ADevLogger II";
+            LabelApp.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // MainForm
             // 
             AutoScaleMode = AutoScaleMode.None;
-            BackColor = Color.FromArgb(32, 32, 32);
+            BackColor = Color.FromArgb(20, 20, 20);
             ClientSize = new Size(782, 453);
-            Controls.Add(LabelPathMarkdown);
-            Controls.Add(LabelPathLog);
-            Controls.Add(splitContainer1);
-            Controls.Add(ButtonOpen);
-            Controls.Add(ButtonNew);
+            Controls.Add(PanelMenu);
+            Font = new Font("Book Antiqua", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             ForeColor = Color.WhiteSmoke;
+            MaximizeBox = false;
+            MinimizeBox = false;
             MinimumSize = new Size(800, 500);
             Name = "MainForm";
-            Text = "ADevLogger";
-            splitContainer1.Panel1.ResumeLayout(false);
-            splitContainer1.Panel1.PerformLayout();
-            splitContainer1.Panel2.ResumeLayout(false);
-            splitContainer1.Panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
-            splitContainer1.ResumeLayout(false);
+            ShowIcon = false;
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "ADevLogger 2";
+            PanelMenu.ResumeLayout(false);
+            PanelMenu.PerformLayout();
+            PanelMenuButtons.ResumeLayout(false);
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
 
-        private Button ButtonNew;
-        private Button ButtonOpen;
-        private SplitContainer splitContainer1;
-        private Label LabelPathLog;
-        private Label LabelLogCount;
-        private Label LabelTopic;
-        private TextBox BoxTopic;
-        private TextBox BoxContent;
-        private Label LabelContent;
-        private TextBox BoxCurrentLog;
-        private Label LabelCurrentLog;
-        private Button ButtonAdd;
-        private Label LabelPathMarkdown;
-        private Button ButtonSave;
+        private TableLayoutPanel PanelMenu;
+        private Label LabelApp;
+        private Label LabelSlogan;
+        private TableLayoutPanel PanelMenuButtons;
+        private Button button3;
+        private Button button2;
+        private Button button1;
+        private ListBox listBox1;
     }
 }
