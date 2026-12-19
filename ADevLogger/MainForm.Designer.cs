@@ -31,10 +31,10 @@
             PanelMenu = new TableLayoutPanel();
             LabelSlogan = new Label();
             PanelMenuButtons = new TableLayoutPanel();
-            button3 = new Button();
-            button2 = new Button();
-            button1 = new Button();
-            listBox1 = new ListBox();
+            ButtonGitHub = new Button();
+            ButtonOpen = new Button();
+            ButtonCreate = new Button();
+            ListBoxRecent = new ListBox();
             LabelApp = new Label();
             PanelMenu.SuspendLayout();
             PanelMenuButtons.SuspendLayout();
@@ -48,7 +48,7 @@
             PanelMenu.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             PanelMenu.Controls.Add(LabelSlogan, 0, 1);
             PanelMenu.Controls.Add(PanelMenuButtons, 0, 2);
-            PanelMenu.Controls.Add(listBox1, 0, 3);
+            PanelMenu.Controls.Add(ListBoxRecent, 0, 3);
             PanelMenu.Controls.Add(LabelApp, 0, 0);
             PanelMenu.Location = new Point(221, 41);
             PanelMenu.Name = "PanelMenu";
@@ -82,9 +82,9 @@
             PanelMenuButtons.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
             PanelMenuButtons.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
             PanelMenuButtons.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
-            PanelMenuButtons.Controls.Add(button3, 2, 0);
-            PanelMenuButtons.Controls.Add(button2, 1, 0);
-            PanelMenuButtons.Controls.Add(button1, 0, 0);
+            PanelMenuButtons.Controls.Add(ButtonGitHub, 2, 0);
+            PanelMenuButtons.Controls.Add(ButtonOpen, 1, 0);
+            PanelMenuButtons.Controls.Add(ButtonCreate, 0, 0);
             PanelMenuButtons.Location = new Point(3, 82);
             PanelMenuButtons.Margin = new Padding(3, 6, 3, 6);
             PanelMenuButtons.Name = "PanelMenuButtons";
@@ -93,53 +93,54 @@
             PanelMenuButtons.Size = new Size(335, 35);
             PanelMenuButtons.TabIndex = 2;
             // 
-            // button3
+            // ButtonGitHub
             // 
-            button3.BackColor = Color.FromArgb(22, 22, 22);
-            button3.Dock = DockStyle.Top;
-            button3.FlatStyle = FlatStyle.Popup;
-            button3.Location = new Point(225, 3);
-            button3.Name = "button3";
-            button3.Size = new Size(107, 29);
-            button3.TabIndex = 2;
-            button3.Text = "GitHub";
-            button3.UseVisualStyleBackColor = false;
+            ButtonGitHub.BackColor = Color.FromArgb(22, 22, 22);
+            ButtonGitHub.Dock = DockStyle.Top;
+            ButtonGitHub.FlatStyle = FlatStyle.Popup;
+            ButtonGitHub.Location = new Point(225, 3);
+            ButtonGitHub.Name = "ButtonGitHub";
+            ButtonGitHub.Size = new Size(107, 29);
+            ButtonGitHub.TabIndex = 2;
+            ButtonGitHub.Text = "GitHub";
+            ButtonGitHub.UseVisualStyleBackColor = false;
             // 
-            // button2
+            // ButtonOpen
             // 
-            button2.BackColor = Color.FromArgb(22, 22, 22);
-            button2.Dock = DockStyle.Top;
-            button2.FlatStyle = FlatStyle.Popup;
-            button2.Location = new Point(114, 3);
-            button2.Name = "button2";
-            button2.Size = new Size(105, 29);
-            button2.TabIndex = 1;
-            button2.Text = "Open";
-            button2.UseVisualStyleBackColor = false;
+            ButtonOpen.BackColor = Color.FromArgb(22, 22, 22);
+            ButtonOpen.Dock = DockStyle.Top;
+            ButtonOpen.FlatStyle = FlatStyle.Popup;
+            ButtonOpen.Location = new Point(114, 3);
+            ButtonOpen.Name = "ButtonOpen";
+            ButtonOpen.Size = new Size(105, 29);
+            ButtonOpen.TabIndex = 1;
+            ButtonOpen.Text = "Open";
+            ButtonOpen.UseVisualStyleBackColor = false;
             // 
-            // button1
+            // ButtonCreate
             // 
-            button1.BackColor = Color.FromArgb(22, 22, 22);
-            button1.Dock = DockStyle.Top;
-            button1.FlatStyle = FlatStyle.Popup;
-            button1.Location = new Point(3, 3);
-            button1.Name = "button1";
-            button1.Size = new Size(105, 29);
-            button1.TabIndex = 0;
-            button1.Text = "Create";
-            button1.UseVisualStyleBackColor = false;
+            ButtonCreate.BackColor = Color.FromArgb(22, 22, 22);
+            ButtonCreate.Dock = DockStyle.Top;
+            ButtonCreate.FlatStyle = FlatStyle.Popup;
+            ButtonCreate.Location = new Point(3, 3);
+            ButtonCreate.Name = "ButtonCreate";
+            ButtonCreate.Size = new Size(105, 29);
+            ButtonCreate.TabIndex = 0;
+            ButtonCreate.Text = "Create";
+            ButtonCreate.UseVisualStyleBackColor = false;
+            ButtonCreate.Click += ButtonCreate_Click;
             // 
-            // listBox1
+            // ListBoxRecent
             // 
-            listBox1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            listBox1.BackColor = Color.FromArgb(20, 20, 20);
-            listBox1.BorderStyle = BorderStyle.FixedSingle;
-            listBox1.ForeColor = Color.DarkGray;
-            listBox1.FormattingEnabled = true;
-            listBox1.Location = new Point(3, 126);
-            listBox1.Name = "listBox1";
-            listBox1.Size = new Size(335, 202);
-            listBox1.TabIndex = 3;
+            ListBoxRecent.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            ListBoxRecent.BackColor = Color.FromArgb(20, 20, 20);
+            ListBoxRecent.BorderStyle = BorderStyle.FixedSingle;
+            ListBoxRecent.ForeColor = Color.DarkGray;
+            ListBoxRecent.FormattingEnabled = true;
+            ListBoxRecent.Location = new Point(3, 126);
+            ListBoxRecent.Name = "ListBoxRecent";
+            ListBoxRecent.Size = new Size(335, 202);
+            ListBoxRecent.TabIndex = 3;
             // 
             // LabelApp
             // 
@@ -170,7 +171,7 @@
             Name = "MainForm";
             ShowIcon = false;
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "ADevLogger 2";
+            Text = "ADevLogger II";
             PanelMenu.ResumeLayout(false);
             PanelMenu.PerformLayout();
             PanelMenuButtons.ResumeLayout(false);
@@ -183,9 +184,9 @@
         private Label LabelApp;
         private Label LabelSlogan;
         private TableLayoutPanel PanelMenuButtons;
-        private Button button3;
-        private Button button2;
-        private Button button1;
-        private ListBox listBox1;
+        private Button ButtonGitHub;
+        private Button ButtonOpen;
+        private Button ButtonCreate;
+        private ListBox ListBoxRecent;
     }
 }

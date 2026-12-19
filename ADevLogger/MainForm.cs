@@ -2,11 +2,15 @@ namespace ADevLogger
 {
     public partial class MainForm : Form
     {
-        private int LogCount;
-        private string? MarkdownPath, ProjectPath, MarkdownFormat;
         public MainForm()
         {
             InitializeComponent();
+        }
+
+        // Opens "New Project" form
+        private void ButtonCreate_Click(object sender, EventArgs e)
+        {
+            new NewProject().ShowDialog();
         }
     }
 }
