@@ -72,6 +72,7 @@
             TextBoxDirectory.Margin = new Padding(3, 6, 3, 6);
             TextBoxDirectory.Name = "TextBoxDirectory";
             TextBoxDirectory.PlaceholderText = "Click \"...\" to select a folder.";
+            TextBoxDirectory.ReadOnly = true;
             TextBoxDirectory.Size = new Size(375, 26);
             TextBoxDirectory.TabIndex = 3;
             // 
@@ -117,6 +118,7 @@
             ButtonOpenExplorer.TabIndex = 4;
             ButtonOpenExplorer.Text = "…";
             ButtonOpenExplorer.UseVisualStyleBackColor = true;
+            ButtonOpenExplorer.Click += ButtonOpenExplorer_Click;
             // 
             // ButtonCreate
             // 
@@ -129,6 +131,7 @@
             ButtonCreate.TabIndex = 5;
             ButtonCreate.Text = "Create";
             ButtonCreate.UseVisualStyleBackColor = true;
+            ButtonCreate.Click += ButtonCreate_Click;
             // 
             // NewProject
             // 
